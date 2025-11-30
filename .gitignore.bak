@@ -1,0 +1,18 @@
+# Enterprise GitIgnore
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Node
+node_modules/
+
+# Local settings
+appsettings.Local.json
+*.txt
+*.ps1
+chat_history.json
+Files/
+build.log
