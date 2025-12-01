@@ -1,118 +1,71 @@
-# Semantic Kernel Agent Bot
+# 🤖 Agentic Mesh v2.0
+### Semantic Kernel + AI Agent Service + Full-Stack Web Interface
 
-An intelligent AI agent built with **Microsoft Semantic Kernel** and **Azure AI Foundry** (Azure OpenAI).
+An enterprise-grade AI Agent implementation showcasing the pinnacle of **Semantic Kernel** orchestration and multi-agent collaboration, as envisioned in the **Microsoft Agent Framework (MAF)**.
 
-## Features
+---
 
-- 🤖 **ChatCompletionAgent** with automatic function calling
-- 🔧 **Custom Plugins** for extensible capabilities:
-  - **TimePlugin** - Date, time, day of week, countdown to dates
-  - **WeatherPlugin** - Current weather, forecasts, city comparisons
-  - **CalculatorPlugin** - Math operations, unit conversions
-- 💬 **Streaming Responses** for real-time output
-- 🔄 **Conversation History** for context-aware interactions
+## 🌟 Executive Summary
+This project demonstrates a unified AI architecture that abstracts Large Language Model (LLM) providers (Azure OpenAI, Gemini, OpenRouter) and exposes advanced agentic capabilities through a high-fidelity, interactive glassmorphism Web UI.
 
-## Prerequisites
+## 🚀 Key Features
+### 🧠 Intelligence & Orchestration
+- **Reflexion Pattern**: Integrated **Self-Correction Service** that reviews and improves agent responses in real-time.
+- **Multi-Provider Mesh**: Seamlessly switch between **Azure OpenAI**, **Google Gemini**, and **OpenRouter** (GPT-4o, Claude 3.5, etc.) via configuration.
+- **Agentic Workflows**: Simulated **MAF Graph Engine** supporting collaborative workflows (Researcher -> Analyst -> Reviewer).
 
-- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
-- Azure subscription with [Azure OpenAI access](https://azure.microsoft.com/products/ai-services/openai-service)
-- Deployed GPT-4o (or similar) model in Azure OpenAI
+### 🔧 High-Utility Plugin Mesh
+- **🌐 Web Discovery**: Real-time information retrieval (Search/News).
+- **🐙 DevOps Automation**: GitHub integration for PRs and Repo management.
+- **📂 Secure Sandbox**: Restricted file system access for local automation.
+- **📋 Goal Decomposition**: Advanced Task Planner for multi-step reasoning.
+- **🧮 Compute**: High-precision calculation and unit conversions.
 
-## Configuration
+### 🍱 Premium User Experience
+- **🎭 Glassmorphism UI**: High-fidelity dark mode with dynamic "orb" aesthetics.
+- **🎙️ Voice Interface**: Native **Speech-to-Text (STT)** and **Text-to-Speech (TTS)** integration.
+- **👁️ Thought Panels**: Live visualization of the agent's internal "Inner Monologue."
+- **🖼️ Code Preview**: Real-time rendering of generated HTML/CSS artifacts.
 
-1. Open `appsettings.json` and update with your Azure OpenAI credentials:
+---
 
-```json
-{
-  "AzureOpenAI": {
-    "Endpoint": "https://YOUR-RESOURCE-NAME.openai.azure.com/",
-    "DeploymentName": "gpt-4o",
-    "ApiKey": "your-api-key-here"
-  }
-}
+## 📂 Project Architecture
+```text
+.
+├── web-agent/
+│   ├── AgentApi/         # ASP.NET Core 8.0 Backend
+│   │   ├── Controllers/  # Chat & Workflow Endpoints
+│   │   ├── Plugins/      # SK Function Plugins (C#)
+│   │   └── Program.cs    # Kernel & Mesh Configuration
+│   └── client/           # Vite + Vanilla JS Frontend
+│       ├── index.html    # UI Structure (Glassmorphism)
+│       └── main.js       # Voice, Chat & Preview Logic
+├── AGENT_COMPARISON.md   # SK vs AutoGen vs MAF Analysis
+├── AgentBot.csproj       # Legacy Console Foundation
+└── README.md             # Project Homepage
 ```
 
-2. Alternatively, create `appsettings.Development.json` (gitignored) for local development.
+---
 
-## Running the Agent
+## 🛠️ Quick Start
 
+### 1. Setup Backend
 ```bash
-# Restore packages
-dotnet restore
-
-# Build the project
-dotnet build
-
-# Run the agent
+cd web-agent/AgentApi
+# Update appsettings.json with your AIProvider and Keys
 dotnet run
 ```
 
-## Example Interactions
-
-```
-You: What time is it?
-Assistant: The current time is 4:30:15 PM.
-
-You: What's the weather in Seattle?
-Assistant: Weather in Seattle:
-🌡️ Temperature: 45°F (7.2°C)
-☁️ Conditions: Cloudy with light rain
-💧 Humidity: 85%
-💨 Wind: 8 mph
-
-You: Calculate 25 * 4 + 100
-Assistant: Let me calculate that for you. 25 × 4 = 100, and 100 + 100 = 200.
-
-You: Convert 100 miles to kilometers
-Assistant: 100 miles = 160.93 kilometers
+### 2. Launch UI
+```bash
+cd web-agent/client
+npm install
+npm run dev
 ```
 
-## Project Structure
+## 📖 In-Depth Analysis
+Read the **[Agent Ecosystem Comparison](./AGENT_COMPARISON.md)** for a deep dive into why this project uses a unified Semantic Kernel approach as the foundation for the Microsoft Agent Framework convergence.
 
-```
-AgentBot/
-├── AgentBot.csproj          # Project file with dependencies
-├── Program.cs               # Main entry point
-├── appsettings.json         # Configuration
-├── Plugins/
-│   ├── TimePlugin.cs        # Date/time functions
-│   ├── WeatherPlugin.cs     # Weather information
-│   └── CalculatorPlugin.cs  # Math operations
-└── README.md                # This file
-```
-
-## Adding Custom Plugins
-
-Create a new class in the `Plugins` folder:
-
-```csharp
-using System.ComponentModel;
-using Microsoft.SemanticKernel;
-
-public class MyCustomPlugin
-{
-    [KernelFunction, Description("Description of what this function does")]
-    public string MyFunction(
-        [Description("Parameter description")] string param)
-    {
-        // Your logic here
-        return "result";
-    }
-}
-```
-
-Then register it in `Program.cs`:
-
-```csharp
-builder.Plugins.AddFromType<MyCustomPlugin>();
-```
-
-## Technologies
-
-- [Semantic Kernel](https://github.com/microsoft/semantic-kernel) - Microsoft's AI orchestration SDK
-- [Azure OpenAI Service](https://azure.microsoft.com/products/ai-services/openai-service) - Enterprise-grade AI models
-- .NET 8 - Latest LTS framework
-
-## License
-
-MIT
+---
+**Developed by Thanh Vu**  
+*Building the future of Autonomous Agentic Systems.*

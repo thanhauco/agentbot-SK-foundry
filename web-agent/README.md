@@ -1,53 +1,55 @@
-# Semantic Kernel Agent Web Intelligence
+# Agent Web Intelligence (Full-Stack)
 
-A full-stack implementation of the Agent bot with a premium web UI.
+Technical documentation for the full-stack implementation of the Agentic Mesh.
 
-## Components
+## 🏗️ Technical Stack
+- **Backend**: .NET 8 / ASP.NET Core Web API
+- **AI Core**: Semantic Kernel 1.32+
+- **Frontend**: Vite / JavaScript (ES6+)
+- **Styling**: Vanilla CSS (Glassmorphism / Neon Aesthetics)
 
-1.  **AgentApi (Backend)**: ASP.NET Core Web API 8.0 orchestrating Semantic Kernel agents and plugins.
-2.  **Client (Frontend)**: Vite-powered vanilla JS application with a high-fidelity glassmorphism design.
+## 📡 Advanced Features Deep-Dive
 
-## How to Run
+### 1. Multi-Provider Architecture
+The system utilizes a dynamic `builder` pattern in `Program.cs` to initialize model connectors based on the `AIProvider` setting.
+- **Azure OpenAI**: Native Semantic Kernel connector.
+- **Google Gemini**: Using `Microsoft.SemanticKernel.Connectors.Google`.
+- **OpenRouter**: Configured via the OpenAI protocol for access to Llama 3, Claude 3, etc.
 
-### 1. Start the Backend (API)
-1.  Navigate to `web-agent/AgentApi`.
-2.  Open `appsettings.json` and choose your provider by setting `"AIProvider"` to `"AzureOpenAI"`, `"Gemini"`, or `"OpenRouter"`.
-3.  Fill in the credentials for your chosen provider.
-4.  Run the server:
-    ```bash
-    dotnet run
-    ```
-    *The API will start on http://localhost:5266*
+### 2. Self-Correction (Reflexion)
+The `SelfCorrectionService.cs` implements a post-processing loop. After the primary agent generates a response, a second "Critic" kernel pass evaluates the output for accuracy and tone, correcting it before delivery to the UI.
 
-### 2. Start the Frontend (UI)
-1.  Navigate to `web-agent/client`.
-2.  Install dependencies:
-    ```bash
-    npm install
-    ```
-3.  Run the development server:
-    ```bash
-    npm run dev
-    ```
-4.  Open the provided URL (usually http://localhost:5173).
+### 3. Voice Interaction
+The UI leverages the browser's native **Web Speech API**:
+- **Microphone Icon**: Triggers SpeechRecognition for hands-free input.
+- **Volume Icon**: Toggles SpeechSynthesis for automated audio responses (TTS).
 
-## Features
+### 4. Interactive Previews
+The "Preview" tab in the UI automatically extracts HTML code blocks from agent responses using Regex and renders them in a sandboxed `<iframe>`, enabling immediate visualization of generated web components.
 
-- **Rich Chat UI**: Modern aesthetics with animations and dark mode.
-- **Persistent Context**: Conversation history is saved in `chat_history.json` on the server.
-- **Multi-Agent Mode**: Type `/research [topic]` to trigger the collaborative Researcher/Reviewer workflow.
-- **Tool Access**: The agent has access to Time, Weather, Calculator, File, and Task Planning plugins.
-
-## Project Structure
-
+## ⚙️ Configuration
+Update `web-agent/AgentApi/appsettings.json`:
+```json
+{
+  "AIProvider": "AzureOpenAI", // Or "Gemini", "OpenRouter"
+  "AzureOpenAI": {
+    "Endpoint": "...",
+    "DeploymentName": "...",
+    "ApiKey": "..."
+  },
+  "Gemini": {
+    "ApiKey": "..."
+  },
+  "OpenRouter": {
+    "ApiKey": "...",
+    "ModelId": "..."
+  }
+}
 ```
-web-agent/
-├── AgentApi/             # ASP.NET Core Project
-│   ├── Controllers/      # API Endpoints
-│   ├── Plugins/          # Semantic Kernel Tools
-│   └── Program.cs        # Kernel & API Configuration
-└── client/               # Vite Frontend
-    ├── index.html        # UI Structure
-    ├── style.css         # Premium Styles
-    └── main.js           # Frontend Logic
-```
+
+## 🧪 Running Locally
+1. **API**: `dotnet run` in `AgentApi/`
+2. **Client**: `npm run dev` in `client/`
+
+---
+*Note: Ensure the API_URL in `main.js` matches your backend port (default: 5266).*
