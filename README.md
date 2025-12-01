@@ -9,9 +9,10 @@ An enterprise-grade AI Agent implementation showcasing the pinnacle of **Semanti
 This project demonstrates a unified AI architecture that abstracts Large Language Model (LLM) providers (Azure OpenAI, Gemini, OpenRouter) and exposes advanced agentic capabilities through a high-fidelity, interactive glassmorphism Web UI.
 
 ## 🚀 Key Features
-### 🧠 Intelligence & Orchestration
+### � Advanced Orchestration
+- **Collaboration Hub**: A specialized panel for multi-agent "Design Sprints" using **System Architect**, **UI Designer**, and **Product Owner** agents.
 - **Reflexion Pattern**: Integrated **Self-Correction Service** that reviews and improves agent responses in real-time.
-- **Multi-Provider Mesh**: Seamlessly switch between **Azure OpenAI**, **Google Gemini**, and **OpenRouter** (GPT-4o, Claude 3.5, etc.) via configuration.
+- **Multi-Provider Mesh**: Seamlessly switch between **Azure OpenAI**, **Google Gemini**, and **OpenRouter**.
 - **Agentic Workflows**: Simulated **MAF Graph Engine** supporting collaborative workflows (Researcher -> Analyst -> Reviewer).
 
 ### 🔧 High-Utility Plugin Mesh
