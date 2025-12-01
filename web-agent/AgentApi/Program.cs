@@ -84,6 +84,7 @@ kernelBuilder.Plugins.AddFromType<GitHubPlugin>();
 var kernel = kernelBuilder.Build();
 builder.Services.AddSingleton(kernel);
 builder.Services.AddScoped<SelfCorrectionService>();
+builder.Services.AddScoped<CollaborationService>();
 
 // Register Agent
 builder.Services.AddScoped(sp => 
