@@ -43,6 +43,7 @@ const navBtns = document.querySelectorAll('.nav-btn');
 const chatPanel = document.getElementById('chat-messages');
 const previewPanel = document.getElementById('preview-panel');
 const pluginsPanel = document.getElementById('plugins-panel');
+const collabPanel = document.getElementById('collaboration-panel');
 const previewFrame = document.getElementById('preview-frame');
 
 navBtns.forEach(btn => {
@@ -54,8 +55,54 @@ navBtns.forEach(btn => {
         chatPanel.style.display = view === 'chat' ? 'flex' : 'none';
         previewPanel.style.display = view === 'preview' ? 'flex' : 'none';
         pluginsPanel.style.display = view === 'plugins' ? 'flex' : 'none';
+        collabPanel.style.display = view === 'collaborate' ? 'flex' : 'none';
     });
 });
+
+const collabGoalInput = document.getElementById('collab-goal');
+const startSprintBtn = document.getElementById('start-sprint-btn');
+const collabLog = document.getElementById('collab-log');
+
+async function startSprint() {
+    const goal = collabGoalInput.value.trim();
+    if (!goal) return;
+
+    collabLog.innerHTML = '<div class="message bot"><div class="thought-process" style="display:block">Launching Design Sprint swarm...</div><span>Orchestrating agents...</span></div>';
+    startSprintBtn.disabled = true;
+
+    try {
+        const response = await fetch('http://localhost:5266/api/collaboration/sprint', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ goal })
+        });
+
+        const data = await response.json();
+        collabLog.innerHTML = ''; // Clear
+
+        data.transcript.forEach(step => {
+            const entry = document.createElement('div');
+            entry.className = 'message bot';
+            entry.style.maxWidth = '100%';
+            entry.innerHTML = `<div class="thought-process" style="display:block">${step.agentName} Step</div><span>${step.message}</span>`;
+            collabLog.appendChild(entry);
+        });
+
+        const final = document.createElement('div');
+        final.className = 'message bot';
+        final.style.border = '1px dashed var(--primary)';
+        final.innerHTML = `🌟 <strong>Result:</strong> ${data.finalOutput}`;
+        collabLog.appendChild(final);
+
+    } catch (e) {
+        collabLog.innerHTML = `<div class="message bot">Error syncing with the collaboration mesh: ${e.message}</div>`;
+    } finally {
+        startSprintBtn.disabled = false;
+    }
+}
+
+startSprintBtn.addEventListener('click', startSprint);
+collabGoalInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') startSprint(); });
 
 function extractAndPreviewCode(text) {
     const htmlMatch = text.match(/```html([\s\S]*?)```/);
